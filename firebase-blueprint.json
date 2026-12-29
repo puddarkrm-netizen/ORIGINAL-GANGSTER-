@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private user account metadata isolated from public profiles (PII such as email).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "regionFilter": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "NicknameClaim": {
+      "title": "NicknameClaim",
+      "description": "Atomic unique nickname registry keyed by lowercase nickname ID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "handle": { "type": "string" },
+        "displayName": { "type": "string" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "photoData": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "handle", "displayName", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public non-PII social profile visible for global discovery and messaging.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "nicknameClaimed": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "region": { "type": "string", "enum": ["Americas", "Europe", "Asia-Pacific", "Middle East", "Africa"] },
+        "photoData": { "type": "string" },
+        "statusNote": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "online": { "type": "boolean" },
+        "postsCount": { "type": "integer" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "visibility", "online", "postsCount", "followersCount", "followingCount", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follow relationship document.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "createdAt"]
+    },
+    "WorldMessage": {
+      "title": "WorldMessage",
+      "description": "Public global chat message shared across the world by unique nickname with text, image, or video.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderNickname": { "type": "string" },
+        "senderCity": { "type": "string" },
+        "senderCountry": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "imageData": { "type": "string" },
+        "videoData": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "videoThumbData": { "type": "string" },
+        "videoDurationMs": { "type": "integer" },
+        "reaction": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderNickname", "text", "visibility", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Global photo or gradient moment card.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "authorCity": { "type": "string" },
+        "authorCountry": { "type": "string" },
+        "region": { "type": "string", "enum": ["Americas", "Europe", "Asia-Pacific", "Middle East", "Africa"] },
+        "caption": { "type": "string" },
+        "imageData": { "type": "string" },
+        "gradientKey": { "type": "string", "enum": ["coral_dusk", "ocean_breeze", "kyoto_moss", "amber_gold", "twilight_ink", "amalfi_sky"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "gradientKey", "visibility", "likesCount", "commentsCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like marker keyed by liker UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postVisibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postVisibility", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment on a global feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "postVisibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "text", "postVisibility", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour story or visual moment.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "authorCity": { "type": "string" },
+        "note": { "type": "string" },
+        "imageData": { "type": "string" },
+        "gradientKey": { "type": "string", "enum": ["coral_dusk", "ocean_breeze", "kyoto_moss", "amber_gold", "twilight_ink", "amalfi_sky"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "note", "gradientKey", "visibility", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "1:1 direct message room between two friends.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "participantAId": { "type": "string" },
+        "participantAName": { "type": "string" },
+        "participantAHandle": { "type": "string" },
+        "participantAPhoto": { "type": "string" },
+        "participantACity": { "type": "string" },
+        "participantBId": { "type": "string" },
+        "participantBName": { "type": "string" },
+        "participantBHandle": { "type": "string" },
+        "participantBPhoto": { "type": "string" },
+        "participantBCity": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "participantAId", "participantAName", "participantBId", "participantBName", "lastMessageText", "lastMessageSenderId", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual direct message supporting text, images, and video clips or links.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "imageData": { "type": "string" },
+        "videoData": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "videoThumbData": { "type": "string" },
+        "videoDurationMs": { "type": "integer" },
+        "reaction": { "type": "string" },
+        "replyStoryNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "senderId", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Owner-only private user account document."
+    },
+    "/users/{userId}/following/{targetId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Owner-only list of profiles this user follows."
+    },
+    "/nicknames/{handle}": {
+      "schema": { "$ref": "#/entities/NicknameClaim" },
+      "description": "Unique global nickname registry enforcing one owner per lowercase handle."
+    },
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public non-PII user profiles."
+    },
+    "/profiles/{profileId}/followers/{followerId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Followers of a public profile."
+    },
+    "/world_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/WorldMessage" },
+      "description": "Global world chat messages visible to all signed-in nickname users."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Global photo and moment feed posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Per-user likes on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Recent stories shared by friends globally."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct message threads restricted strictly to their 2 members."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a direct chat thread."
+    }
+  }
+}

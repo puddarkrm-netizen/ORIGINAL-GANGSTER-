@@ -1,0 +1,6 @@
+{
+  "name": "Chatbot",
+  "description": "Local-only nickname chatting app supporting texting, photo sharing, video sharing, and reactions without Google Sign-In.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

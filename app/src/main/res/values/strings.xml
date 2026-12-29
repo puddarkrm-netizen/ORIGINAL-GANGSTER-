@@ -1,0 +1,164 @@
+<resources>
+    <string name="app_name">Chatbot</string>
+
+    <!-- Auth -->
+    <string name="auth_brand_tagline">Moments &amp; conversations across every time zone.</string>
+    <string name="auth_headline">Meet friends around the world.</string>
+    <string name="auth_subtitle">Share stories, discover travelers and creators, and chat in real time with one tap.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_privacy_note">Securely authenticated with your Google account. Your email stays private.</string>
+    <string name="auth_error_missing_activity">Unable to launch Google Sign-In without an Activity context.</string>
+    <string name="auth_error_missing_client">Google Sign-In configuration is missing.</string>
+    <string name="auth_error_unexpected">Unexpected credential type returned.</string>
+    <string name="auth_error_generic">Sign-in could not be completed. Please try again.</string>
+
+    <!-- Navigation -->
+    <string name="nav_feed">Feed</string>
+    <string name="nav_discover">Contacts</string>
+    <string name="nav_create">Share</string>
+    <string name="nav_messages">Chat</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Feed & Stories -->
+    <string name="feed_stories_title">Stories</string>
+    <string name="feed_your_story">Your Story</string>
+    <string name="feed_empty_title">The globe is quiet right now</string>
+    <string name="feed_empty_subtitle">Share the first photo or moment card from your corner of the world.</string>
+    <string name="feed_empty_cta">Share a Moment</string>
+    <string name="feed_like_cd">Like post</string>
+    <string name="feed_comment_cd">View comments</string>
+    <string name="feed_message_cd">Message author</string>
+    <string name="feed_delete_cd">Delete post</string>
+    <string name="feed_comments_title">Comments</string>
+    <string name="feed_comment_hint">Add a friendly comment…</string>
+    <string name="feed_send_cd">Send</string>
+    <string name="feed_no_comments">No comments yet. Start the conversation!</string>
+    <string name="feed_likes_format">%1$d likes</string>
+    <string name="feed_comments_format">%1$d comments</string>
+    <string name="feed_story_reply_hint">Reply to story…</string>
+    <string name="feed_close_cd">Close</string>
+
+    <!-- Discover / Local Contacts -->
+    <string name="discover_title">Local Contacts</string>
+    <string name="discover_banner_title">People on this device</string>
+    <string name="discover_banner_subtitle">Add any @nickname from the Chat tab to save a local conversation thread.</string>
+    <string name="discover_search_hint">Search @nickname or city…</string>
+    <string name="discover_tab_people">Contacts</string>
+    <string name="discover_tab_moments">Moments</string>
+    <string name="discover_follow">Follow</string>
+    <string name="discover_following">Following</string>
+    <string name="discover_message">Message</string>
+    <string name="discover_empty_people">No local contacts yet. Go to Chat and enter a @nickname to start a thread.</string>
+    <string name="discover_empty_moments">No moments saved on this device.</string>
+
+    <!-- Create Post / Story -->
+    <string name="create_title">Share to Chatbot</string>
+    <string name="create_mode_post">Feed Post</string>
+    <string name="create_mode_story">Story</string>
+    <string name="create_pick_photo">Pick Photo</string>
+    <string name="create_remove_photo">Remove</string>
+    <string name="create_mood_palette">Card Mood</string>
+    <string name="create_caption_hint">Write a caption or say hello to the world…</string>
+    <string name="create_story_hint">Share a quick thought or where you are right now…</string>
+    <string name="create_city_hint">City (e.g., Tokyo, Lisbon, New York)</string>
+    <string name="create_country_hint">Country code (e.g., JP, PT, US)</string>
+    <string name="create_region_label">Region</string>
+    <string name="create_publish_post">Publish Post</string>
+    <string name="create_publish_story">Share Story</string>
+    <string name="create_error_empty">Add a caption or choose a photo first.</string>
+    <string name="create_error_photo">Could not process selected photo. Try another image.</string>
+    <string name="create_success_post">Moment shared to the global feed!</string>
+    <string name="create_success_story">Story posted!</string>
+
+    <!-- Messages / Chat -->
+    <string name="messages_title">Messages</string>
+    <string name="messages_empty_title">No local chats yet</string>
+    <string name="messages_empty_subtitle">Enter any @nickname above to start a private chat thread stored on this device.</string>
+    <string name="messages_empty_cta">View Contacts</string>
+    <string name="chat_input_hint">Message…</string>
+    <string name="chat_photo_cd">Send photo</string>
+    <string name="chat_back_cd">Back</string>
+    <string name="chat_online">Saved on device</string>
+    <string name="chat_offline">Saved on device</string>
+    <string name="chat_empty_hint">Say hello to start your conversation!</string>
+    <string name="chat_react_hint">Tap a message to react</string>
+    <string name="chat_reply_prefix">Replied to story: %1$s</string>
+
+    <!-- Profile -->
+    <string name="profile_posts">Posts</string>
+    <string name="profile_followers">Followers</string>
+    <string name="profile_following">Following</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_sign_out">Switch Nick</string>
+    <string name="profile_no_posts">No moments shared yet.</string>
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_display_name">Display Name</string>
+    <string name="profile_handle">Handle</string>
+    <string name="profile_bio">Bio</string>
+    <string name="profile_city">City</string>
+    <string name="profile_country_code">Country Code</string>
+    <string name="profile_status_note">Status Note</string>
+    <string name="profile_change_photo">Change Photo</string>
+    <string name="profile_save">Save Changes</string>
+    <string name="profile_saved">Profile updated!</string>
+    <string name="profile_cancel">Cancel</string>
+
+    <!-- General -->
+    <string name="error_retry">Retry</string>
+    <string name="error_loading">Something went wrong loading data.</string>
+    <string name="delete_confirm_title">Delete this item?</string>
+    <string name="delete_confirm_body">This action cannot be undone.</string>
+    <string name="action_delete">Delete</string>
+    <string name="cd_brand_logo">Chatbot logo</string>
+    <string name="cd_user_avatar">User avatar</string>
+    <string name="cd_post_image">Shared moment image</string>
+    <string name="cd_story_image">Story image</string>
+    <string name="cd_hero_image">Coastal city twilight view with friends</string>
+    <string name="cd_discover_banner">Sunlit Mediterranean rooftop cafe overlooking seaside town</string>
+    <string name="cd_empty_messages">Speech bubbles connected around a globe arc</string>
+    <string name="cd_profile_banner">Warm twilight ocean horizon banner</string>
+
+    <!-- Unique Nickname Setup & Local Chat Room -->
+    <string name="nickname_title">Pick your nickname</string>
+    <string name="nickname_subtitle">No Google Sign-In or email required. Local-only mode: chats, photos, and videos stay on this device.</string>
+    <string name="nickname_hint">e.g. ocean_alex</string>
+    <string name="nickname_city_optional">City (optional)</string>
+    <string name="nickname_rule_hint">3–24 chars: lowercase letters, numbers, underscores.</string>
+    <string name="nickname_available">@%1$s is available!</string>
+    <string name="nickname_taken">That nickname is already used on this device.</string>
+    <string name="nickname_invalid">Use 3–24 lowercase letters, numbers, or underscores.</string>
+    <string name="nickname_claim_button">Start Chatting</string>
+    <string name="nickname_find_hint">New chat with @nickname…</string>
+    <string name="nickname_find_button">Chat</string>
+    <string name="nickname_not_found">No contact found with nickname @%1$s.</string>
+    <string name="nickname_self_error">That is your own nickname!</string>
+
+    <string name="nav_world">Room</string>
+    <string name="world_chat_title">Chat Room</string>
+    <string name="world_chat_subtitle">Local-only on this device</string>
+    <string name="world_chat_empty">Say hello! Send a text, photo, or video stored on this device.</string>
+    <string name="world_chat_hint">Write a message…</string>
+
+    <string name="video_share_title">Share a Video</string>
+    <string name="video_pick_clip">Pick Video from Device</string>
+    <string name="video_pick_helper">Videos up to 25 MB are saved locally for instant playback. Or paste an HTTPS video link below.</string>
+    <string name="video_url_label">Or paste video link (https://…)</string>
+    <string name="video_too_large">This video is over 25 MB (~%1$d MB). Pick a shorter clip or paste a link.</string>
+    <string name="video_send_link">Send Video</string>
+    <string name="video_play_cd">Play video</string>
+    <string name="video_viewer_title">Video Message</string>
+    <string name="video_invalid_url">Enter a valid https:// video link.</string>
+    <string name="chat_video_cd">Send video</string>
+    <string name="image_viewer_title">Photo</string>
+    <string name="auth_simple_note">Local-only mode: no sign-in needed. Messages stay on this device.</string>
+
+    <!-- Invite Friend -->
+    <string name="invite_friend">Invite</string>
+    <string name="invite_friend_full">Invite Friend</string>
+    <string name="invite_dialog_title">Invite a Friend</string>
+    <string name="invite_dialog_body">Share your personal invite link so friends can join Chatbot and add @%1$s.</string>
+    <string name="invite_copy_link">Copy Link</string>
+    <string name="invite_copied">Invite link copied!</string>
+    <string name="invite_share_button">Share</string>
+    <string name="invite_message_template">Join me on Chatbot! Use my nickname @%1$s.\n%2$s</string>
+</resources>
